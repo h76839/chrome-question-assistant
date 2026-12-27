@@ -1,0 +1,54 @@
+:root {
+  font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  color: #20302c;
+  background: #fff;
+  color-scheme: light;
+  --accent: #175943;
+  --border: #d7e1db;
+  --muted: #4b625a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { padding: 13px 15px; }
+label { display: block; font-weight: 650; margin-bottom: 4px; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #a9bcb2;
+  border-radius: 7px;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  color: inherit;
+  background: #fff;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 7px; }
+button {
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button.secondary { background: #fff; color: var(--accent); }
+button:disabled { cursor: default; opacity: .55; }
+:focus-visible { outline: 2px solid #29765e; outline-offset: 2px; }
+p { margin: 9px 0 0; }
+[role=status] { overflow-wrap: anywhere; }
+[role=status]:empty, #chaoxing-results:empty { display: none; }
+[role=status][data-error=true] { color: #a02133; }
+.muted { font-size: .9rem; color: var(--muted); }
+.confirmation { margin: 9px 0; padding: 8px 10px; background: #fff6e7; border-radius: 7px; }
+.confirmation p { margin: 0 0 6px; }
+ol { margin: 10px 0; padding: 0 0 0 18px; max-height: 175px; overflow: auto; }
+li { padding: 4px 0; overflow-wrap: anywhere; }
+details { margin-top: 12px; padding-top: 7px; border-top: 1px solid var(--border); }
+summary { cursor: pointer; overflow-wrap: anywhere; }
+#chaoxing-records p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#stem-fields { margin: 8px 0 0; padding: 0; border: 0; min-width: 0; }
+#stem-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#stem-text { resize: vertical; }
+#stem-preview p { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 140px; overflow: auto; }
+#stem-list { padding: 0; list-style: none; }
+#stem-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

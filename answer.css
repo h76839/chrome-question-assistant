@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  color: #20302c;
+  background: #f4f7f5;
+  --paper: #fff;
+  --border: #d7e1db;
+  --muted: #4b625a;
+  --accent: #175943;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  width: min(1040px, calc(100% - 40px));
+  margin: 48px auto;
+}
+
+h1 { margin: 0 0 24px; font-size: clamp(1.65rem, 4vw, 2.2rem); }
+h2 { margin: 0 0 16px; font-size: 1.14rem; }
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.columns > section {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--paper);
+}
+
+label { display: block; margin: 0 0 8px; font-weight: 650; }
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #a9bcb2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+
+textarea { resize: vertical; min-height: 7rem; }
+textarea, .answer, .record-question { line-height: 1.65; }
+button { cursor: pointer; font: inherit; }
+
+button {
+  padding: 9px 15px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+}
+
+button:disabled { cursor: wait; opacity: .65; }
+button.secondary { background: var(--paper); color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid #29765e;
+  outline-offset: 3px;
+}
+
+.muted {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#source { margin-top: 0; }
+#status { margin: 12px 0 0; }
+#status:empty { display: none; }
+[role="status"][data-error="true"] { color: #a02133; }
+
+#result { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 20px; }
+
+.answer, .record-question {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.record { border-top: 1px solid var(--border); padding: 12px 0; }
+.record > summary { cursor: pointer; overflow-wrap: anywhere; }
+.record time { display: block; margin: 4px 0 0; }
+
+@media (max-width: 720px) {
+  main { width: min(100% - 24px, 1040px); margin-top: 24px; }
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .columns > section { padding: 16px; }
+}

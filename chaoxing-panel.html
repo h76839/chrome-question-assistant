@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学习通答题面板</title>
+  <link rel="stylesheet" href="chaoxing-panel.css">
+  <script defer src="deepseek.js"></script>
+  <script defer src="chaoxing-bindings.js"></script>
+  <script defer src="chaoxing-flow.js"></script>
+</head>
+<body>
+  <main>
+    <form id="chaoxing-form">
+      <label for="api-key">DeepSeek API Key</label>
+      <input id="api-key" type="password" placeholder="输入后在本次会话使用" autocomplete="off" spellcheck="false">
+      <label for="chaoxing-mode">答题完成后</label>
+      <select id="chaoxing-mode">
+        <option value="save">暂时保存</option>
+        <option value="fill">仅选择答案</option>
+        <option value="submit">提交作业或试卷</option>
+      </select>
+      <div class="actions">
+        <button id="chaoxing-start" type="submit" disabled>开始答题</button>
+        <button id="chaoxing-scan" type="button" class="secondary">重新读取</button>
+      </div>
+      <div id="chaoxing-confirm" class="confirmation" hidden>
+        <p>全部答案通过核对后将尝试提交。有漏题或答案无法确认时，将填入已核对的答案并尝试暂存。</p>
+        <div class="actions">
+          <button id="chaoxing-confirm-submit" type="button">确认并开始</button>
+          <button id="chaoxing-cancel-submit" type="button" class="secondary">取消</button>
+        </div>
+      </div>
+      <p id="chaoxing-scan-status" class="muted" role="status"></p>
+      <p id="chaoxing-status" role="status"></p>
+    </form>
+    <ol id="chaoxing-results" aria-label="本次答题进度"></ol>
+
+    <details id="stem-bindings">
+      <summary>绑定共用题干</summary>
+      <form id="stem-form">
+        <fieldset id="stem-fields">
+          <div id="stem-range">
+            <label>起始题号<input id="stem-first" type="number" min="1" step="1" required></label>
+            <label>结束题号<input id="stem-last" type="number" min="1" step="1" required></label>
+          </div>
+          <label for="stem-source">来源题号</label>
+          <input id="stem-source" type="number" min="1" step="1" placeholder="题干所在题号">
+          <label for="stem-text">或粘贴共用题干</label>
+          <textarea id="stem-text" rows="3" maxlength="5000"></textarea>
+          <button type="submit" class="secondary">预览绑定</button>
+          <div id="stem-preview" class="confirmation" hidden>
+            <p id="stem-preview-summary"></p>
+            <p id="stem-preview-text"></p>
+            <button id="stem-confirm" type="button">确认绑定</button>
+          </div>
+          <p id="stem-status" class="muted" role="status"></p>
+          <ul id="stem-list"></ul>
+        </fieldset>
+      </form>
+    </details>
+    <details id="chaoxing-history">
+      <summary>本地答题历史</summary>
+      <div id="chaoxing-records"></div>
+    </details>
+  </main>
+</body>
+</html>

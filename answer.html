@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网页答题助手</title>
+  <link rel="stylesheet" href="answer.css">
+  <script defer src="deepseek.js"></script>
+  <script defer src="answer.js"></script>
+</head>
+<body>
+  <main>
+    <h1>网页答题助手</h1>
+    <div class="columns">
+      <section>
+        <label for="api-key">DeepSeek API Key</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" required
+          form="question-form" placeholder="输入你的 DeepSeek API Key" aria-describedby="key-note">
+        <p id="key-note" class="muted">密钥保留到 Chrome 退出。作答时会将题目文字发送给 DeepSeek。</p>
+        <form id="question-form">
+          <label for="question">题目</label>
+          <p id="source" class="muted" hidden></p>
+          <textarea id="question" maxlength="12000" rows="9" required
+            placeholder="粘贴题干和选项" aria-describedby="capture-note"></textarea>
+          <p id="capture-note" class="muted"></p>
+          <button id="submit" type="submit" disabled>回答并保存</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <section id="result" hidden>
+          <h2>本次答案</h2>
+          <p id="answer" class="answer"></p>
+        </section>
+      </section>
+      <section class="history" aria-labelledby="history-heading">
+        <h2 id="history-heading">本地答题历史</h2>
+        <p id="empty" class="muted">暂无答题记录。</p>
+        <div id="records"></div>
+      </section>
+    </div>
+  </main>
+  <template id="record-template">
+    <details class="record">
+      <summary>
+        <span class="preview"></span>
+        <time class="muted"></time>
+      </summary>
+      <p class="record-question"></p>
+      <p class="record-answer answer"></p>
+      <p class="record-source muted"></p>
+      <button type="button" class="delete secondary">删除记录</button>
+    </details>
+  </template>
+</body>
+</html>
